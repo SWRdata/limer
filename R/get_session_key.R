@@ -53,6 +53,10 @@ get_session_key <- function(
   )
 
   response_text <- httr::content(r, as = "text", encoding = "utf-8")
+  if(response_text == "") {
+    stop("API returns an empty response. Is remote control enabled?", call. = FALSE)
+  }
+
   session_key <- jsonlite::fromJSON(response_text)$result
 
   return(session_key)
