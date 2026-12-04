@@ -1,5 +1,3 @@
-library(limer)
-
 #' get_uploaded_file
 #'
 #' Downloads the first file a participant uploaded in a survey and saves
